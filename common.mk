@@ -154,7 +154,10 @@ PRODUCT_SYSTEM_PROPERTIES += \
 
 # Power
 ifneq ($(TARGET_PROVIDES_POWERHAL),true)
+# Devices that ship their own power HAL (e.g. libperfmgr) set TARGET_PROVIDES_POWERHAL.
+ifneq ($(TARGET_PROVIDES_POWERHAL),true)
 $(call inherit-product-if-exists, vendor/qcom/opensource/power/power-vendor-product.mk)
+endif
 endif
 
 # Public Libraries
